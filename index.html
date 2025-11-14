@@ -1,0 +1,238 @@
+<!doctype html>
+<html>
+
+<head> 
+<title>
+ 
+        Scripting	
+</title>
+
+
+<style>
+
+
+#otsikko {
+        font-size : 50px;
+        font-weight : bold;
+        text-decoration : overline;
+        color : #000000;
+        position : absolute;
+        top : 35px;
+        left : 470px;
+
+        border : solid 2px #ff0000;
+        width: 300px;
+        height :50px;
+        padding : 15px;
+        text-align : center;
+        border-radius : 10px;
+        background : #dddddd;
+
+
+}
+
+
+#linkit {
+        position : absolute;
+        top : 35px;
+        left : 10px;
+        font-size : 20px;
+
+
+}
+
+.linkkiluokka {
+        text-decoration : none;
+        color : #000000;
+
+}
+
+.linkkiluokka:visited {
+       color : #0000ff;
+
+
+}
+
+.linkkiluokka:hover:hover {
+       color : #EB05E2;
+       text-decoration : underline;
+       font-size : 15px;
+   
+
+}
+
+
+
+
+
+
+
+
+#keskilaatikko {
+        position : absolute;
+        top : 155px;
+        left : 250px;
+        border : solid 2px #000000;
+        border-radius : 10px;
+        width: 800px;
+        height : 400px;
+        padding : 10px;
+        background-color : rgba(170,170,170,0.5);
+        overflow : auto;
+}
+
+ body {
+        background: url("");
+        background-repeat : no/repeat;
+        background-position : 300px 80px;
+        margin: 0;
+        padding: 0;
+        overflow: hidden; /* Prevent scrollbars for full-screen effect */
+}
+
+/* Enhanced: Multi-layered animated background with nebula effect */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2; /* Behind particles */
+    background: radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.3), transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3), transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(120, 219, 255, 0.3), transparent 50%),
+                linear-gradient(45deg, #0f0f23, #1a1a2e, #16213e, #0f3460);
+    background-size: 400% 400%, 300% 300%, 500% 500%, 400% 400%;
+    animation: nebulaShift 20s ease-in-out infinite;
+}
+
+@keyframes nebulaShift {
+    0%, 100% { background-position: 0% 0%, 0% 0%, 0% 0%, 0% 50%; }
+    25% { background-position: 100% 100%, 100% 100%, 100% 100%, 100% 50%; }
+    50% { background-position: 0% 100%, 0% 100%, 0% 100%, 0% 50%; }
+    75% { background-position: 100% 0%, 100% 0%, 100% 0%, 100% 50%; }
+}
+
+/* Add twinkling stars layer */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* Above nebula, below content */
+    background-image: radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+                      radial-gradient(2px 2px at 40px 70px, #fff, transparent),
+                      radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+                      radial-gradient(2px 2px at 130px 80px, #fff, transparent),
+                      radial-gradient(1px 1px at 160px 30px, #fff, transparent);
+    background-repeat: repeat;
+    background-size: 200px 100px;
+    animation: twinkle 4s linear infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 0.2; }
+}
+
+/* Enhanced particles: Now with shooting stars and bubbles */
+.particle {
+    position: absolute;
+    border-radius: 50%;
+    animation: float 12s linear infinite;
+}
+
+.star {
+    width: 3px;
+    height: 3px;
+    background: #fff;
+    box-shadow: 0 0 10px #fff;
+}
+
+.bubble {
+    width: 6px;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.shooting-star {
+    width: 2px;
+    height: 20px;
+    background: linear-gradient(to bottom, transparent, #fff);
+    transform: rotate(45deg);
+    animation: shoot 3s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+}
+
+@keyframes shoot {
+    0% { transform: translateX(-100vw) translateY(50vh) rotate(45deg); opacity: 1; }
+    100% { transform: translateX(100vw) translateY(-50vh) rotate(45deg); opacity: 0; }
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+	
+        <div id="otsikko">
+         Scripting
+        </div>
+
+        <div id="linkit">
+        
+        <a class="linkkiluokka" href="https://www.youtube.com/watch?v=jUuqBZwwkQw">https://www.youtube.com/watch?v=jUuqBZwwkQw</a>
+        </div>
+
+        <!-- Added central box that was defined in CSS but missing in HTML -->
+        <div id="keskilaatikko">
+            <!-- Add some sample content here if needed -->
+            Tervetuloa Skriptaus sivulle, Tämä on keskeinen sisältöalue..
+        </div>
+
+        <!-- JavaScript to dynamically create enhanced floating particles -->
+        <script>
+            // Create different types of particles for a cooler effect
+            function createParticle() {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                // Randomly choose particle type
+                const types = ['star', 'bubble', 'shooting-star'];
+                const type = types[Math.floor(Math.random() * types.length)];
+                particle.classList.add(type);
+                
+                // Random positioning and animation delay
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.animationDelay = Math.random() * 12 + 's';
+                
+                // Special handling for shooting stars
+                if (type === 'shooting-star') {
+                    particle.style.top = Math.random() * 50 + 'vh';
+                }
+                
+                document.body.appendChild(particle);
+                
+                // Remove particle after animation
+                setTimeout(() => {
+                    particle.remove();
+                }, 12000);
+            }
+            
+            // Generate particles more frequently for density
+            setInterval(createParticle, 300);
+        </script>
+
+</body>
+
+</html>

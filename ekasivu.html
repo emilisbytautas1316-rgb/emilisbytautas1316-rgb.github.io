@@ -1,0 +1,185 @@
+<!doctype html>
+<html>
+
+<head> 
+<title>
+	Dokumentin otsikko
+</title>
+</head>
+
+
+<body bgcolor="#646464" >
+
+	<h2>Minun sivu</h2>
+
+        <a href="https://www.youtube.com/watch?v=f-v00iiqFOw" targett="_blank">  
+        Click here for scripting tutorial
+        </a>
+
+
+        <br />
+
+
+        <br /><br /><br /><br /><br /><br />
+
+
+        <font color="Black" size="6" face="Arial">
+        Scripting is cool
+        </font>
+ 
+        
+
+      <img src="images.jpg" height="350px" />
+
+      <img src="ab7fe430290a8c194bd8956e97b29bb40ac0c1d8.gif" height="200px" />
+
+
+
+
+  <br /><br /><br />
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bitcoin Spin</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at center, #0b0f1a 0%, #000 100%);
+      overflow: hidden;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Glowing floating spinning Bitcoin */
+    .coin {
+      position: fixed;
+      top: 100px;
+      left: 40px;
+      width: 140px;
+      height: 140px;
+      perspective: 1000px;
+      animation: float 4s ease-in-out infinite;
+      z-index: 10;
+    }
+
+    .coin img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      animation: spin 8s linear infinite;
+      transform-style: preserve-3d;
+      filter: drop-shadow(0 0 20px #f7c42a) drop-shadow(0 0 40px #f7c42a);
+    }
+
+    @keyframes spin {
+      0% { transform: rotateY(0deg); }
+      100% { transform: rotateY(360deg); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+    }
+
+    /* Button only (no hero text) */
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 2rem;
+      font-size: 1rem;
+      text-transform: uppercase;
+      border: 2px solid #00c6ff;
+      border-radius: 50px;
+      background: transparent;
+      color: #00c6ff;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      z-index: 5;
+      position: relative;
+    }
+
+    .btn:hover {
+      background: #00c6ff;
+      color: #fff;
+      box-shadow: 0 0 20px #00c6ff;
+    }
+
+    /* Animated background particles */
+    .particles {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .particles span {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: #00c6ff;
+      border-radius: 50%;
+      animation: blink 5s infinite ease-in-out;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 0.2; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.5); }
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .coin {
+        width: 90px;
+        height: 90px;
+        top: 70px;
+        left: 20px;
+      }
+      .btn {
+        font-size: 0.9rem;
+        padding: 0.6rem 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating spinning Bitcoin -->
+  <div class="coin">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/4/46/Bitcoin.svg" alt="Bitcoin Coin">
+  </div>
+
+  <!-- Button only -->
+  <button class="btn">Join Now</button>
+
+  <!-- Background animated particles -->
+  <div class="particles">
+    <span style="top:10%; left:15%; animation-delay:0s;"></span>
+    <span style="top:25%; left:40%; animation-delay:1s;"></span>
+    <span style="top:70%; left:20%; animation-delay:2s;"></span>
+    <span style="top:50%; left:70%; animation-delay:3s;"></span>
+    <span style="top:85%; left:90%; animation-delay:4s;"></span>
+    <span style="top:30%; left:80%; animation-delay:1.5s;"></span>
+    <span style="top:60%; left:10%; animation-delay:2.5s;"></span>
+    <span style="top:40%; left:60%; animation-delay:3.5s;"></span>
+  </div>
+
+</body>
+</html>
+
+</body>
+
+</html>
